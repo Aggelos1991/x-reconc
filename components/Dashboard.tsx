@@ -1,63 +1,8 @@
 import React, { useState } from "react";
-import { ReconciliationState, MatchResult, NormalizedRow } from "../types";
-import {
-  CheckCircle,
-  AlertTriangle,
-  HelpCircle,
-  Database,
-  ArrowRight,
-  Search,
-  FileX,
-  BarChart3,
-} from "lucide-react";
-import {
-  convertToDbRecords,
-  saveRecords,
-  getRecords,
-} from "../services/dbService";
+import { MatchResult } from "../types";
+import { Search } from "lucide-react";
 
-interface DashboardProps {
-  data: ReconciliationState;
-  onSwitchToDb: () => void;
-}
-
-const StatCard: React.FC<{
-  title: string;
-  count: number;
-  sum?: number;
-  color: string;
-  icon: React.ReactNode;
-}> = ({ title, count, sum, color, icon }) => (
-  <div className="bg-slate-900/60 backdrop-blur-md p-5 rounded-2xl border border-slate-800 relative overflow-hidden group hover:border-slate-700 transition-all duration-300">
-    <div
-      className={`absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-40 transition-opacity text-${color}-400`}
-    >
-      {icon}
-    </div>
-    <div className="flex flex-col h-full justify-between relative z-10">
-      <h4
-        className={`text-${color}-400 text-[10px] font-bold uppercase tracking-widest mb-1`}
-      >
-        {title}
-      </h4>
-      <div>
-        <div className="text-3xl font-bold text-white mb-1 tracking-tight">
-          {count}
-        </div>
-        {sum !== undefined && (
-          <div className="text-xs text-slate-400 font-mono">
-            {sum.toLocaleString("en-US", {
-              style: "currency",
-              currency: "EUR",
-            })}
-          </div>
-        )}
-      </div>
-    </div>
-  </div>
-);
-
-// --- New Unified Match Table ---
+// --- Match Analysis Table ---
 const MatchAnalysisTable = ({
   matches,
   type,
@@ -111,7 +56,6 @@ const MatchAnalysisTable = ({
 
       <div className="flex-1 overflow-auto max-h-[400px]">
         <table className="w-full text-sm text-left whitespace-nowrap">
-          {/* ✅ ONLY CHANGE IS HERE */}
           <thead
             className={`bg-slate-950/80 ${headerColor} text-[10px] font-bold uppercase tracking-wider sticky top-0 backdrop-blur-sm z-10`}
           >
@@ -197,9 +141,13 @@ const MatchAnalysisTable = ({
   );
 };
 
-const Dashboard: React.FC<DashboardProps> = ({ data, onSwitchToDb }) => {
+// --- Dashboard ---
+const Dashboard: React.FC = () => {
   return (
-    <div className="space-y-8 animate-fade-in pb-20">{/* unchanged */}</div>
+    <div className="space-y-8 animate-fade-in pb-20">
+      {/* Example usage to avoid unused component */}
+      <MatchAnalysisTable matches={[]} type="perfect" />
+    </div>
   );
 };
 
