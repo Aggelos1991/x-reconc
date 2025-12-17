@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { NormalizedRow, MatchResult, ReconciliationState, RawRow } from '../types';
+import { NormalizedRow, MatchResult, ReconciliationState } from '../types';
 import { v4 as uuidv4 } from 'uuid'; // In a real app use uuid, here we simulate
 
 // --- Helpers ---
