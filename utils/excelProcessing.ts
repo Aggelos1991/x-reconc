@@ -86,7 +86,6 @@ const fuzzyRatio = (a: string, b: string): number => {
 // --- Main Processing ---
 
 const identifyColumns = (row: any) => {
-  const keys = Object.keys(row).map(k => k.toLowerCase());
   
   const findKey = (candidates: string[]) => {
     return Object.keys(row).find(k => candidates.some(c => k.toLowerCase().includes(c)));
